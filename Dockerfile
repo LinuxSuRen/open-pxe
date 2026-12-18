@@ -6,6 +6,9 @@ RUN npm install -g pnpm@12.29.0
 COPY web/package.json web/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY web/ ./
+# web/public/logo.svg is a symlink to ../../docs/logo.svg in the repository.
+# The Docker web stage only copies web/, so bring the logo target in as well.
+COPY docs/logo.svg /src/docs/logo.svg
 RUN pnpm build
 
 FROM --platform=$BUILDPLATFORM golang:1.27-bookworm AS build
