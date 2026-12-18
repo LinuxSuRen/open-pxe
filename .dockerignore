@@ -1,0 +1,11 @@
+.git
+.github
+.cache
+.dev
+bin
+data
+web/node_modules
+web/dist
+internal/webui/dist
+*.log
+docs/screenshots

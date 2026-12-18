@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenPXE network provisioning service
+Documentation=https://github.com/LinuxSuRen/open-pxe
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/open-pxe/open-pxe
+Restart=on-failure
+RestartSec=3
+Environment=OPEN_PXE_ADDR=:8088
+Environment=OPEN_PXE_DATA_DIR=/var/lib/open-pxe
+Environment=OPEN_PXE_OPEN_BROWSER=off
+Environment=OPEN_PXE_LOG_LEVEL=info
+EnvironmentFile=-/etc/open-pxe/open-pxe.env
+User=root
+LimitNOFILE=65535
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE CAP_NET_RAW CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_BIND_SERVICE CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/open-pxe
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

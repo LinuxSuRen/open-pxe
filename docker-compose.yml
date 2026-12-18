@@ -1,0 +1,20 @@
+services:
+  open-pxe:
+    image: ghcr.io/linuxsuren/open-pxe:latest
+    container_name: open-pxe
+    # DHCP/TFTP 必须使用宿主机网络，才能绑定 67/69/4011 与装机网卡。
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BIND_SERVICE
+    volumes:
+      - openpxe-data:/var/lib/open-pxe
+    environment:
+      OPEN_PXE_ADDR: ":8088"
+      OPEN_PXE_DATA_DIR: /var/lib/open-pxe
+      OPEN_PXE_OPEN_BROWSER: "off"
+    restart: unless-stopped
+
+volumes:
+  openpxe-data:

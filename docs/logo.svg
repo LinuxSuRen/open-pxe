@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="OpenPXE">
+  <rect width="128" height="128" rx="28" fill="#101828"/>
+  <path d="M64 20v40" fill="none" stroke="#f8f4ec" stroke-width="9" stroke-linecap="round"/>
+  <path d="M47 48l17 17 17-17" fill="none" stroke="#f8f4ec" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="78" width="72" height="8" rx="4" fill="#f97316"/>
+  <rect x="28" y="94" width="72" height="8" rx="4" fill="#f97316" opacity="0.5"/>
+</svg>
