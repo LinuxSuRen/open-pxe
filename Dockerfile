@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM --platform=$BUILDPLATFORM node:24-bookworm-slim AS web
+FROM --platform=$BUILDPLATFORM node:25-bookworm-slim AS web
 WORKDIR /src/web
 RUN npm install -g pnpm@12.29.0
 COPY web/package.json web/pnpm-lock.yaml ./
